@@ -40,6 +40,11 @@ namespace MCEEditor.Builder
                 comp.ProcessBuildStage(ref session);
             }
 
+            foreach (var comp in mapRoot.GetComponentsInChildren<MCEComponentBase>())
+            {
+                comp.LateProcessBuildStage(ref session);
+            }
+
             session.Map.StaticColliders3D = session.mapStaticCollider3Ds.ToArray();
             session.MapConfig.spawnPoints = session.spawnPoints.ToArray();
             session.Map.MapEntities = session.mapEntities.ToArray();

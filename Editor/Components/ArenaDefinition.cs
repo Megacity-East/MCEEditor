@@ -1,0 +1,45 @@
+using UnityEngine;
+
+#if UNITY_EDITOR
+using MCEEditor.Builder;
+#endif
+
+using MCELoader.Shared.ProxyTypes;
+using MCEEditor.Components.MCEPrototypes;
+using System.Linq;
+
+#nullable enable
+namespace MCEEditor.Components
+{
+    [ExecuteInEditMode]
+    [RequireComponent(typeof(BoxCollider))]
+    public class ArenaDefinition : MCEComponentBase
+    {
+        public BoxCollider boxCollider => this.GetComponent<BoxCollider>();
+
+        public ArenaType Type;
+        public ArenaFlags Flags;
+        public SpecialArenaBehaviorID SpecialArenaBehaviorID;
+
+        public float QuickStopChance;
+
+        public MCEPrototypeSet? StartLineGate;
+
+
+        public void OnDrawGizmos()
+        {
+            Vector3 worldPos = this.transform.position;
+
+            Gizmos.color = Color.yellow;
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawWireCube(boxCollider.center,boxCollider.size);
+        }
+
+#if UNITY_EDITOR
+        public override void ProcessBuildStage(ref BuildSession session)
+        {
+
+        }
+#endif
+    }
+}

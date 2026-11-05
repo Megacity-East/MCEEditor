@@ -15,23 +15,23 @@ namespace MCEEditor.Components
         public void OnDrawGizmosSelected()
         {
             Vector3 transformRotation = this.transform.rotation.eulerAngles;
-            Vector3 rayDirection = new(0f,transformRotation.y,0f);
+            Vector3 rayDirection = new(0f, transformRotation.y, 0f);
             Vector3 worldPos = this.transform.position;
 
 
             Gizmos.color = Color.magenta;
-            Gizmos.matrix = Matrix4x4.TRS(worldPos,Quaternion.Euler(rayDirection),Vector3.one);
-            Gizmos.DrawWireSphere(Vector3.zero,0.25f);
-            Gizmos.DrawRay(Vector3.zero,Vector3.forward);
+            Gizmos.matrix = Matrix4x4.TRS(worldPos, Quaternion.Euler(rayDirection), Vector3.one);
+            Gizmos.DrawWireSphere(Vector3.zero, 0.25f);
+            Gizmos.DrawRay(Vector3.zero, Vector3.forward);
         }
 
         public void OnDrawGizmos()
         {
-            
+
             Vector3 worldPos = this.transform.position;
             Gizmos.color = Color.magenta;
-            Gizmos.matrix = Matrix4x4.TRS(worldPos,Quaternion.identity,Vector3.one);
-            Gizmos.DrawSphere(Vector3.zero,0.1f);
+            Gizmos.matrix = Matrix4x4.TRS(worldPos, Quaternion.identity, Vector3.one);
+            Gizmos.DrawSphere(Vector3.zero, 0.1f);
         }
 
 #if UNITY_EDITOR
