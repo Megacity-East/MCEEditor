@@ -13,6 +13,8 @@ namespace MCEEditor.Builder
         public List<SpawnPointWithOrientation> spawnPoints = new();
         public Dictionary<int,Mesh> staticMeshColliders = new();
         public List<ComponentPrototypeSet> mapEntities = new();
+        public List<ConsumablePoint> consumablePoints = new();
+        public List<Arena> arenas = new();
 
     }
 }

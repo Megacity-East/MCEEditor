@@ -21,6 +21,7 @@ namespace MCEEditor.Components
         public ArenaFlags Flags;
         public SpecialArenaBehaviorID SpecialArenaBehaviorID;
 
+        [Range(0, 1)]
         public float QuickStopChance;
 
         public MCEPrototypeSet? StartLineGate;
@@ -32,13 +33,24 @@ namespace MCEEditor.Components
 
             Gizmos.color = Color.yellow;
             Gizmos.matrix = transform.localToWorldMatrix;
-            Gizmos.DrawWireCube(boxCollider.center,boxCollider.size);
+            Gizmos.DrawWireCube(boxCollider.center, boxCollider.size);
         }
 
 #if UNITY_EDITOR
         public override void ProcessBuildStage(ref BuildSession session)
         {
+            Arena arena = new()
+            {
+                transform = this.transform,
+                arenaType = this.Type,
+                flags = this.Flags,
+                specialArenaBehaviorID = this.SpecialArenaBehaviorID,
 
+                boxExtents = Vector3.Scale(boxCollider.size, this.transform.lossyScale) / 2,
+
+            };
+
+            Debug.LogWarning("Arenas are only partially implemented");
         }
 #endif
     }
