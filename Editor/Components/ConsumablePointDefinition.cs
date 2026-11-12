@@ -23,7 +23,7 @@ namespace MCEEditor.Components
         public void OnDrawGizmos()
         {
             Vector3 worldPos = this.transform.position;
-            Gizmos.DrawIcon(worldPos, "Packages/com.unity.textmeshpro/Editor Resources/Gizmos/TMP - Font Asset Icon.psd", allowScaling: true);
+            Gizmos.DrawIcon(worldPos, "Packages/dev.blanky.megacityeasteditor/EditorResources/HealthIcon.png", allowScaling: true);
             Gizmos.DrawWireSphere(worldPos, 0.1f);
         }
 

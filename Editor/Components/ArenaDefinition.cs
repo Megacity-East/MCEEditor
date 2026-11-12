@@ -49,7 +49,8 @@ namespace MCEEditor.Components
                 boxExtents = Vector3.Scale(boxCollider.size, this.transform.lossyScale) / 2,
 
             };
-
+            
+            session.arenas.Add(arena);
             Debug.LogWarning("Arenas are only partially implemented");
         }
 #endif
